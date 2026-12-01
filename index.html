@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Batik Immortal</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-gold: #c49a45;
+      --dark-red: #3b0d0d;
+      --dark-bg: #1a0b0b;
+      --light-bg: #f9f6f0;
+      --card-bg: #f3efe6;
+    }
+
+    /* ScrollSpy offset fix */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Georgia', serif;
+      color: #2c2c2c;
+      position: relative;
+    }
+
+    /* Floating Social */
+    .floating-social {
+      position: fixed;
+      right: 15px;
+      top: 40%;
+      z-index: 1050;
+    }
+
+    .section-tag {
+      color: var(--primary-gold);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    .navbar {
+      background-color: var(--dark-bg);
+    }
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-gold) !important;
+    }
+
+    /* Hero Parallax */
+    .hero-section {
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat fixed;
+      color: #fff;
+      padding: 120px 0;
+    }
+
+    /* Cards & Badges */
+    .bg-card {
+      background-color: var(--card-bg);
+    }
+    .badge-dark-red {
+      background-color: var(--dark-red);
+      color: #fff;
+    }
+    .btn-gold {
+      background-color: var(--primary-gold);
+      color: #fff;
+      border: none;
+    }
+    .btn-gold:hover {
+      background-color: #a88135;
+      color: #fff;
+    }
+    .btn-dark-red {
+      background-color: var(--dark-red);
+      color: #fff;
+      border: none;
+    }
+    .btn-dark-red:hover {
+      background-color: #260808;
+      color: #fff;
+    }
+
+    /* Product Card Image & Hover Effect */
+    .product-img-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img {
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+    .product-item:hover .product-img {
+      transform: scale(1.08);
+      filter: brightness(0.9);
+    }
+
+    /* Gallery Section Parallax */
+    .gallery-section {
+      background: linear-gradient(rgba(59, 13, 13, 0.85), rgba(59, 13, 13, 0.85)), url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat fixed;
+      color: #fff;
+    }
+
+    /* Map Box */
+    .map-box {
+      background-color: var(--dark-red);
+      color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* Filter Buttons Styling */
+    .btn-filter {
+      border: 1px solid var(--dark-red);
+      color: var(--dark-red);
+      font-size: 0.85rem;
+      border-radius: 20px;
+      padding: 6px 18px;
+      transition: all 0.3s;
+    }
+    .btn-filter.active, .btn-filter:hover {
+      background-color: var(--dark-red);
+      color: #fff;
+    }
+
+    /* Social Proof Feed Item Hover */
+    .feed-item {
+      overflow: hidden;
+      border-radius: 8px;
+      position: relative;
+    }
+    .feed-item img {
+      transition: transform 0.4s ease;
+    }
+    .feed-item:hover img {
+      transform: scale(1.1);
+    }
+    .feed-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .feed-item:hover .feed-overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarMain" data-bs-offset="100" tabindex="0">
+
+  <div class="floating-social d-flex flex-column gap-2">
+    <a href="https://wa.me/6281234567890?text=Halo%20Batik%20Immortal,%20saya%20ingin%20bertanya%20mengenai%20produk" target="_blank" class="btn btn-success btn-sm rounded-pill d-flex align-items-center gap-1 shadow">
+      <i class="fab fa-whatsapp"></i> Chat WhatsApp
+    </a>
+    <a href="https://instagram.com/" target="_blank" class="btn btn-danger btn-sm rounded-pill d-flex align-items-center gap-1 shadow">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+  </div>
+
+  <nav id="navbarMain" class="navbar navbar-expand-lg navbar-dark sticky-top px-3 px-lg-5">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-warning" href="#"><i class="fas fa-crown me-2"></i>BATIK IMMORTAL</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto text-uppercase small">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#katalog">Katalog Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#social-proof">Feed</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimoni">Testimoni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+        <a href="#katalog" class="btn btn-gold btn-sm px-3 fw-bold">SHOP NOW <i class="fas fa-shopping-bag ms-1"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+          <p class="section-tag mb-1"><i class="fas fa-gem me-1"></i> Batik Immortal</p>
+          <h1 class="display-5 fw-bold mb-3">ELEGAN. BERKARAKTER.<br>WARISAN NUSANTARA.</h1>
+          <p class="lead text-light mb-4 fs-6">Koleksi batik premium dengan kualitas terbaik yang memadukan tradisi dan gaya modern untuk pria yang berkarakter.</p>
+          <a href="#katalog" class="btn btn-gold btn-lg fs-6 px-4">LIHAT KOLEKSI <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-5 container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 position-relative" data-aos="fade-up" data-aos-duration="1000">
+        <img src="batik2.jpg" class="img-fluid rounded shadow w-100" alt="About Batik Immortal">
+        <div class="position-absolute bottom-0 start-0 p-3 badge-dark-red rounded shadow ms-3 mb-3">
+          <i class="fas fa-crown fa-2x text-warning"></i>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <p class="section-tag mb-1">ABOUT US</p>
+        <h2 class="fw-bold mb-3">Tentang Batik Immortal</h2>
+        <p class="text-muted">Batik Immortal hadir untuk melestarikan warisan budaya bangsa melalui karya batik premium yang elegan dan berkelas. Setiap helai batik kami dibuat dengan penuh detail, menggunakan bahan pilihan dan proses terbaik.</p>
+        
+        <div class="row mt-4 text-center">
+          <div class="col-md-4 mb-3">
+            <i class="fas fa-shield-alt fa-2x text-warning mb-2"></i>
+            <h6 class="fw-bold mb-1">Kualitas Premium</h6>
+            <small class="text-muted">Bahan terbaik, nyaman dan tahan lama.</small>
+          </div>
+          <div class="col-md-4 mb-3">
+            <i class="fas fa-award fa-2x text-warning mb-2"></i>
+            <h6 class="fw-bold mb-1">Motif Eksklusif</h6>
+            <small class="text-muted">Motif batik orisinal yang modern dan elegan.</small>
+          </div>
+          <div class="col-md-4 mb-3">
+            <i class="fas fa-user-check fa-2x text-warning mb-2"></i>
+            <h6 class="fw-bold mb-1">Produksi Terbaik</h6>
+            <small class="text-muted">Dikerjakan oleh pengrajin berpengalaman.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog" class="py-5 bg-light text-center">
+    <div class="container">
+      <p class="section-tag mb-1">KOLEKSI KAMI</p>
+      <h2 class="fw-bold mb-3">Katalog Produk</h2>
+      
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-4" id="filter-buttons">
+        <button class="btn btn-filter active" data-filter="all">Semua Produk</button>
+        <button class="btn btn-filter" data-filter="pria">Kemeja Pria</button>
+        <button class="btn btn-filter" data-filter="wanita">Batik Wanita</button>
+        <button class="btn btn-filter" data-filter="sarimbit">Sarimbit / Couple</button>
+        <button class="btn btn-filter" data-filter="aksesoris">Aksesoris</button>
+      </div>
+      
+      <div class="row g-4" id="product-list">
+        <div class="col-md-6 col-lg-3 product-item" data-category="pria" data-aos="zoom-in" data-aos-duration="800">
+          <div class="card h-100 bg-card border-0 shadow-sm position-relative text-start">
+            <span class="position-absolute top-0 start-0 badge badge-dark-red m-2 px-2 py-1" style="z-index: 2;">NEW</span>
+            <div class="product-img-wrapper">
+              <img src="batik1.jpg" class="card-img-top product-img" alt="Batik Parang Elegance">
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="fw-bold card-title">Batik Parang Elegance</h6>
+                <p class="fw-bold mb-3">Rp 399.000</p>
+              </div>
+              <a href="#" class="btn btn-outline-dark btn-sm w-100">LIHAT DETAIL <i class="fas fa-shopping-cart ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 product-item" data-category="pria" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+          <div class="card h-100 bg-card border-0 shadow-sm text-start">
+            <div class="product-img-wrapper">
+              <img src="batik7.jpg" class="card-img-top product-img" alt="Batik Kawung Classic">
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="fw-bold card-title">Batik Kawung Classic</h6>
+                <p class="fw-bold mb-3">Rp 399.000</p>
+              </div>
+              <a href="#" class="btn btn-outline-dark btn-sm w-100">LIHAT DETAIL <i class="fas fa-shopping-cart ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 product-item" data-category="wanita" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+          <div class="card h-100 bg-card border-0 shadow-sm position-relative text-start">
+            <span class="position-absolute top-0 start-0 badge badge-dark-red m-2 px-2 py-1" style="z-index: 2;">BEST SELLER</span>
+            <div class="product-img-wrapper">
+              <img src="batik3.jpg" class="card-img-top product-img" alt="Batik Mega Mendung">
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="fw-bold card-title">Batik Mega Mendung</h6>
+                <p class="fw-bold mb-3">Rp 379.000</p>
+              </div>
+              <a href="#" class="btn btn-outline-dark btn-sm w-100">LIHAT DETAIL <i class="fas fa-shopping-cart ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 product-item" data-category="sarimbit" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
+          <div class="card h-100 bg-card border-0 shadow-sm text-start">
+            <div class="product-img-wrapper">
+              <img src="batik4.jpg" class="card-img-top product-img" alt="Batik Truntum Premium">
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="fw-bold card-title">Batik Truntum Premium</h6>
+                <p class="fw-bold mb-3">Rp 419.000</p>
+              </div>
+              <a href="#" class="btn btn-outline-dark btn-sm w-100">LIHAT DETAIL <i class="fas fa-shopping-cart ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <a href="#" class="btn btn-dark-red px-4">LIHAT SEMUA KOLEKSI <i class="fas fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="py-5 gallery-section text-center">
+    <div class="container" data-aos="fade-up">
+      <p class="section-tag text-warning mb-1">GALERI</p>
+      <h2 class="fw-bold mb-4">Gallery Batik Immortal</h2>
+      <div class="row g-2 justify-content-center mb-4">
+        <div class="col-6 col-md-2"><img src="batik9.jpg" class="img-fluid rounded h-100 object-fit-cover" alt="Galeri 1"></div>
+        <div class="col-6 col-md-2"><img src="batik1.jpg" class="img-fluid rounded h-100 object-fit-cover" alt="Galeri 2"></div>
+        <div class="col-6 col-md-2"><img src="batik4.jpg" class="img-fluid rounded h-100 object-fit-cover" alt="Galeri 3"></div>
+        <div class="col-6 col-md-2"><img src="batik7.jpg" class="img-fluid rounded h-100 object-fit-cover" alt="Galeri 4"></div>
+        <div class="col-6 col-md-2"><img src="batik6.jpg" class="img-fluid rounded h-100 object-fit-cover" alt="Galeri 5"></div>
+      </div>
+      <a href="#" class="btn btn-gold px-4">LIHAT SEMUA GALERI <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+  </section>
+
+  <section id="social-proof" class="py-5 container text-center">
+    <p class="section-tag mb-1">INSTAGRAM FEED</p>
+    <h2 class="fw-bold mb-4">@batikimmortal</h2>
+    <div class="row g-3">
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="feed-item shadow-sm">
+          <img src="batik5.jpg" class="img-fluid w-100" style="height: 220px; object-fit: cover;" alt="Social Feed 1">
+          <div class="feed-overlay"><i class="fab fa-instagram fa-2x"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="feed-item shadow-sm">
+          <img src="batik2.jpg" class="img-fluid w-100" style="height: 220px; object-fit: cover;" alt="Social Feed 2">
+          <div class="feed-overlay"><i class="fab fa-instagram fa-2x"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="feed-item shadow-sm">
+          <img src="batik7.jpg" class="img-fluid w-100" style="height: 220px; object-fit: cover;" alt="Social Feed 3">
+          <div class="feed-overlay"><i class="fab fa-instagram fa-2x"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="feed-item shadow-sm">
+          <img src="batik8.jpg" class="img-fluid w-100" style="height: 220px; object-fit: cover;" alt="Social Feed 4">
+          <div class="feed-overlay"><i class="fab fa-instagram fa-2x"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni" class="py-5 text-center container">
+    <p class="section-tag mb-1">TESTIMONI</p>
+    <h2 class="fw-bold mb-4">Apa Kata Mereka?</h2>
+    <div class="row g-4 text-start">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="card h-100 bg-card border-0 p-3 shadow-sm">
+          <i class="fas fa-quote-left text-muted mb-2"></i>
+          <div class="text-warning mb-2">★★★★★</div>
+          <p class="small text-muted">Kualitas batiknya premium sekali, motifnya juga elegan dan pas dipakai ke acara resmi. Batik Immortal memang terbaik!</p>
+          <div class="d-flex align-items-center gap-2 mt-auto">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="rounded-circle" width="40" height="40" alt="User">
+            <div>
+              <h6 class="mb-0 fw-bold small">Andi Pratama</h6>
+              <small class="text-muted" style="font-size: 0.75rem;">Pelanggan Setia</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card h-100 bg-card border-0 p-3 shadow-sm">
+          <i class="fas fa-quote-left text-muted mb-2"></i>
+          <div class="text-warning mb-2">★★★★★</div>
+          <p class="small text-muted">Bahan nyaman, jahitan rapi, dan motifnya unik. Banyak yang tanya batiknya beli dimana. Recommended!</p>
+          <div class="d-flex align-items-center gap-2 mt-auto">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="rounded-circle" width="40" height="40" alt="User">
+            <div>
+              <h6 class="mb-0 fw-bold small">Rizky Maulana</h6>
+              <small class="text-muted" style="font-size: 0.75rem;">Pelanggan Setia</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card h-100 bg-card border-0 p-3 shadow-sm">
+          <i class="fas fa-quote-left text-muted mb-2"></i>
+          <div class="text-warning mb-2">★★★★★</div>
+          <p class="small text-muted">Pelayanan ramah, pengiriman cepat, kemasannya juga mewah. Puas belanja di Batik Immortal.</p>
+          <div class="d-flex align-items-center gap-2 mt-auto">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" class="rounded-circle" width="40" height="40" alt="User">
+            <div>
+              <h6 class="mb-0 fw-bold small">Fajar Hidayat</h6>
+              <small class="text-muted" style="font-size: 0.75rem;">Pelanggan Setia</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="section-tag mb-1">FAQ</p>
+        <h2 class="fw-bold">Pertanyaan Yang Sering Diajukan</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8" data-aos="fade-up">
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item bg-card mb-2 rounded shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-card fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  Apakah produk yang dijual original?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Ya, seluruh produk kami terjamin 100% original buatan pengrajin resmi Batik Immortal.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-card mb-2 rounded shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-card fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  Bagaimana cara pemesanan?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Pemesanan dapat dilakukan langsung melalui tombol SHOP NOW atau menghubungi WhatsApp kami.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-card mb-2 rounded shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-card fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  Berapa lama proses pengiriman?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Pengiriman membutuhkan waktu 2-4 hari kerja tergantung lokasi Anda.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item bg-card mb-2 rounded shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-card fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                  Apakah bisa tukar/retur produk?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted">
+                  Bisa, penukaran berlaku maksimal 3 hari setelah barang diterima dengan syarat unboxing video terlampir.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="section-tag mb-1">CONTACT US</p>
+        <h2 class="fw-bold">Hubungi Kami</h2>
+      </div>
+
+      <div class="row g-4 justify-content-center mb-5" data-aos="fade-up">
+        <div class="col-lg-8">
+          <form class="p-4 bg-card rounded shadow-sm">
+            <div class="row g-2 mb-2">
+              <div class="col-md-6">
+                <input type="text" class="form-control bg-white border-0" placeholder="Nama Lengkap">
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control bg-white border-0" placeholder="Email">
+              </div>
+            </div>
+            <input type="text" class="form-control bg-white border-0 mb-2" placeholder="No. WhatsApp">
+            <textarea class="form-control bg-white border-0 mb-3" rows="4" placeholder="Pesan Anda"></textarea>
+            <button type="button" class="btn btn-dark-red w-100">KIRIM PESAN <i class="fas fa-paper-plane ms-1"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="row" data-aos="fade-up">
+        <div class="col-12">
+          <div class="map-box d-flex flex-column flex-md-row shadow">
+            <div class="col-md-6" style="min-height: 250px;">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127157.0863920709!2d119.37651034484083!3d-5.147665123955613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbf01a61e389cb1%3A0x3030bfbcaf770b0!2sMakassar%2C%20Makassar%20City%2C%20South%20Sulawesi!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0; min-height: 250px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="col-md-6 p-4 d-flex flex-column justify-content-center">
+              <p class="mb-2"><i class="fas fa-map-marker-alt text-warning me-2"></i> <strong>Batik Immortal</strong><br><span class="small text-light ms-4">Jl. Nusantara No. 123, Makassar, Sulawesi Selatan</span></p>
+              <p class="mb-2 small"><i class="fas fa-envelope text-warning me-2"></i> batikimmortal@gmail.com</p>
+              <p class="mb-0 small"><i class="fas fa-phone text-warning me-2"></i> +62 812-3456-7890</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="bg-dark text-secondary py-5 fs-7">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="text-white fw-bold mb-3"><i class="fas fa-crown text-warning me-2"></i>BATIK IMMORTAL</h5>
+          <p class="small">Batik premium dengan motif eksklusif dan kualitas terbaik untuk pria yang berkarakter dan berbudaya.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <h6 class="text-white fw-bold mb-3">MENU</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#" class="text-decoration-none text-secondary">Home</a></li>
+            <li><a href="#about" class="text-decoration-none text-secondary">About</a></li>
+            <li><a href="#katalog" class="text-decoration-none text-secondary">Katalog Produk</a></li>
+            <li><a href="#gallery" class="text-decoration-none text-secondary">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6 class="text-white fw-bold mb-3">INFORMASI</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#faq" class="text-decoration-none text-secondary">FAQ</a></li>
+            <li><a href="#" class="text-decoration-none text-secondary">Cara Pemesanan</a></li>
+            <li><a href="#" class="text-decoration-none text-secondary">Pengiriman</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white fw-bold mb-3">NEWSLETTER</h6>
+          <p class="small">Dapatkan info terbaru dan promo menarik dari kami.</p>
+          <div class="input-group">
+            <input type="email" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Masukkan email Anda">
+            <button class="btn btn-gold btn-sm"><i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4">
+      <div class="text-center small">
+        <p class="mb-0">© 2024 Batik Immortal. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Inisialisasi AOS (Animated On Scroll)
+    AOS.init({
+      once: true,
+      duration: 800
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const filterButtons = document.querySelectorAll('#filter-buttons .btn-filter');
+      const productItems = document.querySelectorAll('.product-item');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function () {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+
+          const filterValue = this.getAttribute('data-filter');
+
+          productItems.forEach(item => {
+            if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+          // Refresh AOS layout setelah filter berubah
+          AOS.refresh();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
